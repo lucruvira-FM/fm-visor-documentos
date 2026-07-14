@@ -36,14 +36,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: #171717;
-    color: #ffffff;
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
     border-radius: 999px;
     margin: 10px;
     user-select: none;
     transition: background 0.15s ease;
   }
-  summary.doc-title:hover { background: #2a2a2a; }
+  summary.doc-title:hover { background: #f4f4f4; }
   summary.doc-title::-webkit-details-marker { display: none; }
 
   .toggle-icon {
@@ -51,7 +52,8 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 1.5px solid #ffffff;
+    border: 1.5px solid #111111;
+    color: #111111;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -76,7 +78,7 @@
   .pdf-scroll-area {
     border: 1px solid #d0d0d0;
     border-radius: 4px;
-    max-height: 80vh;
+    max-height: 550px;
     overflow-y: scroll;   /* barra siempre visible, no "auto" */
     padding: 12px;
     display: flex;
@@ -102,7 +104,7 @@
   .pdf-status.error { color: #b00020; display: none; }
 
   @media (max-width: 600px) {
-    .pdf-scroll-area { max-height: 70vh; padding: 8px; }
+    .pdf-scroll-area { max-height: 420px; padding: 8px; }
     summary.doc-title { font-size: 0.92rem; padding: 12px 14px; }
   }
 </style>
@@ -111,7 +113,7 @@
 
 <div id="docs-container">
 
-  <details class="doc-item" data-pdf-url="https://res.cloudinary.com/dvnjq9sgx/image/upload/v1784030072/CODIGO_ETICO_DE_LA_FUNDACION_DE_LA_COMUNITAT_VALENCIANA_OBRA_SOCIAL_DE_CAJA_MEDITERRANEO_version_consolidada_junio_2026_698f05fc1c.pdf">
+  <details class="doc-item" name="fm-doc-accordion" data-pdf-url="https://res.cloudinary.com/dvnjq9sgx/image/upload/v1784030072/CODIGO_ETICO_DE_LA_FUNDACION_DE_LA_COMUNITAT_VALENCIANA_OBRA_SOCIAL_DE_CAJA_MEDITERRANEO_version_consolidada_junio_2026_698f05fc1c.pdf">
     <summary class="doc-title">
       <span>Código Ético de la Fundación</span>
       <span class="toggle-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
@@ -123,7 +125,7 @@
     </div>
   </details>
 
-  <details class="doc-item" data-pdf-url="https://res.cloudinary.com/dvnjq9sgx/image/upload/v1784030197/Codigo_de_conducta_FM_inversiones_temporales_298906b906.pdf">
+  <details class="doc-item" name="fm-doc-accordion" data-pdf-url="https://res.cloudinary.com/dvnjq9sgx/image/upload/v1784030197/Codigo_de_conducta_FM_inversiones_temporales_298906b906.pdf">
     <summary class="doc-title">
       <span>Código de Conducta — Inversiones Temporales</span>
       <span class="toggle-icon"><span class="icon-plus">+</span><span class="icon-minus">−</span></span>
