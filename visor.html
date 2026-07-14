@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Código Ético — Fundación Mediterráneo</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 0 40px;
+    background: #f4f4f4;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  #pdf-viewer-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  #pdf-render-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  #pdf-render-area canvas {
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    background: #fff;
+  }
+  #pdf-loading, #pdf-error {
+    text-align: center;
+    color: #666;
+    padding: 40px 0;
+  }
+  #pdf-error { color: #b00020; display: none; }
+</style>
+</head>
+<body>
+
+<div id="pdf-viewer-container">
+  <div id="pdf-render-area"></div>
+  <p id="pdf-loading">Cargando documento…</p>
+  <p id="pdf-error">No se ha podido cargar el documento.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(function() {
+  // Sustituye por la URL directa del PDF en Cloudinary
+  const PDF_URL = "https://res.cloudinary.com/dvnjq9sgx/image/upload/v1784030072/CODIGO_ETICO_DE_LA_FUNDACION_DE_LA_COMUNITAT_VALENCIANA_OBRA_SOCIAL_DE_CAJA_MEDITERRANEO_version_consolidada_junio_2026_698f05fc1c.pdf";
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  const container = document.getElementById("pdf-render-area");
+  const loadingMsg = document.getElementById("pdf-loading");
+  const errorMsg = document.getElementById("pdf-error");
+
+  pdfjsLib.getDocument(PDF_URL).promise.then(function(pdf) {
+    loadingMsg.style.display = "none";
+    const renderPage = (num) => {
+      pdf.getPage(num).then(function(page) {
+        const scale = 1.4;
+        const viewport = page.getViewport({ scale: scale });
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        container.appendChild(canvas);
+        page.render({ canvasContext: context, viewport: viewport });
+      });
+    };
+    for (let i = 1; i <= pdf.numPages; i++) {
+      renderPage(i);
+    }
+  }).catch(function(err) {
+    loadingMsg.style.display = "none";
+    errorMsg.style.display = "block";
+    console.error(err);
+  });
+
+  // Dificulta el guardado directo (clic derecho, arrastrar, seleccionar)
+  container.addEventListener("contextmenu", e => e.preventDefault());
+  container.style.userSelect = "none";
+  container.style.webkitUserSelect = "none";
+})();
+</script>
+
+</body>
+</html>
